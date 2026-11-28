@@ -35,7 +35,7 @@ Git版本与npm发布分开记，本文不宣称npm已发布；[官方社区目�
 ## 2. 注册登录与API Token
 
 打开 [Ace Applications](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=opencode_seedance_zh_key)，
-找到 **General application（通用应用）**，没有则先 **Initialize General Application**。
+找到 **General application（通用应用）**。
 检查 Seedance 权限、余额与 [当前价](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=opencode_seedance_zh_pricing)。
 复制 API Key，或 **Manage Keys → Create** 单独创建 `OpenCode Seedance`。
 
