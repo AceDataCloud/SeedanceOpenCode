@@ -42,7 +42,7 @@ a fixed hosted MCP server, and a task Skill. It does not select your chat model 
 ## 2. Register/sign in and get the right token
 
 Open [Ace Applications](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=opencode_seedance_readme_key).
-Find **General application**; choose **Initialize General Application** if needed.
+Find **General application**.
 Check Seedance access, balance and [current pricing](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=opencode_seedance_readme_pricing).
 Copy the API Key, or **Manage Keys → Create** a separate `OpenCode Seedance` key.
 
