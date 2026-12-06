@@ -1,5 +1,36 @@
 # Seedance by Ace Data Cloud：OpenCode 原生插件
 
+## 直连 Seedance
+
+这个插件已停止维护。OpenCode 可以直接连接持续维护的 Seedance MCP，地址为 `https://seedance.mcp.acedata.cloud/mcp`。从 [Ace 应用页面](https://platform.acedata.cloud/console/applications) 获取应用 Key，在启动 OpenCode 的环境中设置 `ACEDATACLOUD_API_KEY`。
+
+**OpenCode 2.x** 在项目目录运行以下命令，再打开新会话。
+
+```sh
+opencode mcp add seedance --url https://seedance.mcp.acedata.cloud/mcp --header 'Authorization=Bearer {env:ACEDATACLOUD_API_KEY}'
+```
+
+**OpenCode 1.x** 将以下条目合并到项目的 `opencode.json`，再运行 `opencode mcp list`。
+
+```json
+{
+  "mcp": {
+    "seedance": {
+      "type": "remote",
+      "url": "https://seedance.mcp.acedata.cloud/mcp",
+      "oauth": false,
+      "headers": {
+        "Authorization": "Bearer {env:ACEDATACLOUD_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+确认直连成功后，2.x 用户可以用 `opencode plugin remove` 移除原先安装的插件。已有生成任务可用 `seedance_get_task` 查询，在 `task_id` 中传入原任务 ID。[工具清单](https://seedance.mcp.acedata.cloud/.well-known/mcp/server-card.json) · [旧版插件](https://github.com/AceDataCloud/SeedanceOpenCode/releases/tag/v0.1.0)
+
+## 旧版插件使用说明
+
 适用于 **OpenCode 2.0.26+**：原生 `/connect` 凭据、托管 MCP、同任务查询 Skill。
 复用 [SeedanceMCP](https://github.com/AceDataCloud/SeedanceMCP)，不复制 API、Schema 或计费实现。
 这是 Ace 提供的独立集成，不是 Seedance / OpenCode 官方产品。[English](../README.md)。
@@ -28,7 +59,7 @@ opencode plugin add 'git+ssh://git@github.com/AceDataCloud/SeedanceOpenCode.git#
 ```
 
 [发行说明与源码归档](https://github.com/AceDataCloud/SeedanceOpenCode/releases/tag/v0.1.0)。
-Git版本与npm发布分开记，本文不宣称npm已发布；[官方社区目录投稿](https://github.com/anomalyco/opencode/pull/56666)仍待审，非官方背书或产品内商城上架。
+Git版本与npm发布分开记，本文不宣称npm已发布；[官方社区目录投稿](https://github.com/anomalyco/opencode/pull/56666)已关闭，未合并。
 此前装过候选分支时先用 `opencode plugin remove` 移除原完整目标，再装正式目标，只保留一份。
 安装添加 **Seedance by Ace Data Cloud** 的原生Key/env入口、固定托管MCP与任务Skill，不替你选择聊天模型，也不自动授权生成。
 
