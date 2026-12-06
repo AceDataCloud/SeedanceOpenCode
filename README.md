@@ -1,5 +1,36 @@
 # Seedance by Ace Data Cloud for OpenCode
 
+## Connect directly to Seedance
+
+This plugin is retired. OpenCode can connect directly to the maintained Seedance MCP at `https://seedance.mcp.acedata.cloud/mcp`. Set `ACEDATACLOUD_API_KEY` in the environment that starts OpenCode using your [Ace application key](https://platform.acedata.cloud/console/applications).
+
+**OpenCode 2.x** — run this in your project and start a new session.
+
+```sh
+opencode mcp add seedance --url https://seedance.mcp.acedata.cloud/mcp --header 'Authorization=Bearer {env:ACEDATACLOUD_API_KEY}'
+```
+
+**OpenCode 1.x** — merge this entry into your project's `opencode.json`, then run `opencode mcp list`.
+
+```json
+{
+  "mcp": {
+    "seedance": {
+      "type": "remote",
+      "url": "https://seedance.mcp.acedata.cloud/mcp",
+      "oauth": false,
+      "headers": {
+        "Authorization": "Bearer {env:ACEDATACLOUD_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+Once the direct connection is working, remove your previous plugin target with `opencode plugin remove` on 2.x. For an existing generation, use `seedance_get_task` with the original task ID in `task_id`. [Available tools](https://seedance.mcp.acedata.cloud/.well-known/mcp/server-card.json) · [Previous plugin release](https://github.com/AceDataCloud/SeedanceOpenCode/releases/tag/v0.1.0)
+
+## Archived plugin guide
+
 Native **OpenCode 2.0.26+** plugin: Seedance video tools and same-task results,
 with a native `/connect` credential entry, hosted MCP and task Skill. It reuses
 [SeedanceMCP](https://github.com/AceDataCloud/SeedanceMCP), not a duplicate API/billing client.
@@ -31,8 +62,7 @@ opencode plugin add 'git+ssh://git@github.com/AceDataCloud/SeedanceOpenCode.git#
 
 [Release notes and source archive](https://github.com/AceDataCloud/SeedanceOpenCode/releases/tag/v0.1.0).
 Git release and npm publication are separate: npm availability is not claimed here.
-The [OpenCode community-directory submission](https://github.com/anomalyco/opencode/pull/56666)
-remains under review and is not an endorsement or an in-product marketplace listing.
+The [community-directory submission](https://github.com/anomalyco/opencode/pull/56666) was closed without merging.
 If you installed an earlier candidate target, remove that exact target with `opencode plugin remove`
 before adding the released target. Install only one copy.
 
